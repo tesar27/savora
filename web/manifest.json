@@ -1,6 +1,6 @@
 {
-    "name": "savora",
-    "short_name": "savora",
+    "name": "idealapp",
+    "short_name": "idealapp",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
