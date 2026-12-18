@@ -1,6 +1,5 @@
+import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
-
-import '../../core/theme/app_colors.dart';
 import 'nav_tab.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
@@ -10,109 +9,108 @@ class CustomBottomNavBar extends StatelessWidget {
     required this.onSelected,
     super.key,
   });
-
   final List<NavTab> tabs;
   final int currentIndex;
   final ValueChanged<int> onSelected;
 
   @override
   Widget build(BuildContext context) {
-    final TextTheme textTheme = Theme.of(context).textTheme;
-
-    return Container(
+    const radius = BorderRadius.all(Radius.circular(40));
+    return DecoratedBox(
       decoration: const BoxDecoration(
-        color: AppColors.surface,
-        border: Border(top: BorderSide(color: AppColors.subtleBorder)),
+        borderRadius: radius,
+        boxShadow: [
+          BoxShadow(
+            blurRadius: 32,
+            offset: Offset(0, 8),
+            color: Color(0x29000000),
+          ),
+        ],
       ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
-          child: LayoutBuilder(
-            builder: (BuildContext context, BoxConstraints constraints) {
-              const double spacing = 6;
-              final double totalSpacing = spacing * (tabs.length - 1);
-              final double selectedWidth =
-                  (constraints.maxWidth - totalSpacing - 48 * (tabs.length - 1))
-                      .clamp(90, 108)
-                      .toDouble();
-              final double collapsedWidth = tabs.length == 1
-                  ? constraints.maxWidth
-                  : (constraints.maxWidth - totalSpacing - selectedWidth) /
-                        (tabs.length - 1);
-
-              return Row(
-                children: List<Widget>.generate(tabs.length, (int index) {
-                  final bool isSelected = index == currentIndex;
-                  final NavTab tab = tabs[index];
-                  final double itemWidth = isSelected
-                      ? selectedWidth
-                      : collapsedWidth;
-
-                  return Padding(
-                    padding: EdgeInsets.only(
-                      right: index == tabs.length - 1 ? 0 : spacing,
-                    ),
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => onSelected(index),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 250),
-                        curve: Curves.easeOutCubic,
-                        width: itemWidth,
-                        height: 42,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: isSelected ? 8 : 0,
-                          vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          color: isSelected
-                              ? AppColors.accent
-                              : Colors.transparent,
-                          borderRadius: BorderRadius.circular(21),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            Icon(
-                              tab.icon,
-                              color: isSelected
-                                  ? AppColors.textPrimary
-                                  : AppColors.textSecondary,
-                              size: 20,
-                            ),
-                            AnimatedSize(
-                              duration: const Duration(milliseconds: 250),
-                              curve: Curves.easeOutCubic,
-                              child: isSelected
-                                  ? Padding(
-                                      padding: const EdgeInsets.only(left: 4),
-                                      child: ConstrainedBox(
-                                        constraints: BoxConstraints(
-                                          maxWidth: itemWidth - 34,
-                                        ),
-                                        child: Text(
-                                          tab.label,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: textTheme.bodySmall?.copyWith(
-                                            color: AppColors.textPrimary,
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                        ),
-                                      ),
-                                    )
-                                  : const SizedBox.shrink(),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+      child: ClipRRect(
+        borderRadius: radius,
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+          child: Container(
+            height: 62,
+            padding: const EdgeInsets.all(3),
+            decoration: BoxDecoration(
+              borderRadius: radius,
+              color: const Color(0xbfffffff),
+              border: Border.all(color: const Color(0xe6ffffff)),
+            ),
+            child: Material(
+              type: MaterialType.transparency,
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  final extra = (box.maxWidth - 50 * tabs.length).clamp(
+                    0.0,
+                    12.0,
                   );
-                }),
-              );
-            },
+                  final base = (box.maxWidth - extra) / tabs.length;
+                  return Row(
+                    children: [
+                      for (final (i, tab) in tabs.indexed)
+                        TweenAnimationBuilder<double>(
+                          key: ValueKey(i),
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeInOutCubic,
+                          tween: Tween(end: currentIndex == i ? 1 : 0),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                tab.icon,
+                                size: 23,
+                                color: const Color(0xff16161a),
+                              ),
+                              const SizedBox(height: 1),
+                              Flexible(
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 2,
+                                  ),
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      tab.label,
+                                      style: const TextStyle(
+                                        color: Color(0xff15151a),
+                                        height: 1.25,
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 10.5,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          builder: (context, t, child) => Semantics(
+                            selected: currentIndex == i,
+                            button: true,
+                            child: InkWell(
+                              borderRadius: radius,
+                              onTap: () => onSelected(i),
+                              child: Container(
+                                key: ValueKey('pill-$i'),
+                                width: base + t * extra,
+                                decoration: BoxDecoration(
+                                  borderRadius: radius,
+                                  color: Colors.black.withValues(
+                                    alpha: .075 * t,
+                                  ),
+                                ),
+                                child: child,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ),
           ),
         ),
       ),
