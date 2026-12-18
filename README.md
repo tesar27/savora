@@ -1,111 +1,49 @@
-# Savora
+# Savora — Kazakhstan restaurant-deals pilot
 
-Savora is a Flutter mobile app concept for discovering restaurant deals, browsing curated venue sections, and managing a localized user profile experience.
+Flutter consumer MVP connected to Supabase **idealapp** (`nbcbuvtrcylmaaqjhibv`). The floating navigation uses the original icons for Home, Friends, Discover, Bookings and Profile. Feed is excluded.
 
-The current build focuses on a polished consumer UI with a custom home feed, animated bottom navigation, city selection, bilingual support, and an editable profile flow.
+Browse/search/filter restaurants in Almaty and Astana, view them on a map, inspect deals and conditions, save favorites, book/cancel/redeem deals, see booking history and savings, collect staff-issued loyalty stamps, and edit account name/city. Thirteen fictional demo listings are seeded and labeled. Phone OTP integration is prepared but SMS delivery requires provider activation.
 
-## Highlights
+## Run
 
-- Curated restaurant deal feed with horizontally scrollable sections like Nearby, Trending, Top Rated, and Pizza
-- Custom bottom navigation with a compact animated selected state
-- Home city picker presented as a bottom sheet with Swiss cities and nearby German cities
-- English and German localization with system-language support
-- Profile dashboard with stats, promo card, language switcher, and editable user details
-- Edit Profile screen with avatar upload via `image_picker`
-- Shared app theming so core typography is controlled centrally
-
-## Tech Stack
-
-- Flutter
-- Dart
-- Material 3
-- `flutter_localizations`
-- `image_picker`
-
-## Project Structure
-
-```text
-lib/
-	app/            App shell, navigation, and root configuration
-	core/           Shared theme, localization, settings, constants
-	features/       Feature-first modules such as home, profile, bookings
-```
-
-## Main Screens
-
-### Home
-
-- City selector in the header
-- Category chips for browsing food types
-- Multiple curated deal sections with venue cards
-
-### Profile
-
-- Profile summary header
-- Stats carousel
-- Promo banner
-- Language selector
-- Edit profile entry point
-
-### Edit Profile
-
-- Update first name, last name, email, and password
-- Change avatar image from device media
-
-## Localization
-
-Savora currently supports:
-
-- English
-- German
-- System default locale
-
-Localization is implemented in `lib/core/localization/app_localizations.dart` and wired through the root app widget.
-
-## Getting Started
-
-### Prerequisites
-
-- Flutter SDK `^3.10.7`
-- Xcode for iOS/macOS builds
-- Android Studio or Android SDK for Android builds
-
-### Install dependencies
-
-```bash
+```sh
 flutter pub get
-```
-
-### Run the app
-
-```bash
 flutter run
 ```
 
-### Analyze the code
+The default backend URL and **public publishable key** point to idealapp. No service-role key or provider secret is included in the client. For another backend:
 
-```bash
-flutter analyze
+```sh
+flutter run --dart-define=SUPABASE_URL=https://PROJECT.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_YOUR_KEY
 ```
 
-## Current Status
+## Verification
 
-This project is currently a UI-driven application prototype with local in-memory state for settings and profile data. It is ready for further expansion into a production app with:
+```sh
+flutter analyze
+flutter test
+flutter test integration_test/discover_test.dart -d DEVICE_ID
+flutter build web --release
+```
 
-- backend/API integration
-- persistent user settings
-- authentication
-- real restaurant and deal data
-- favorites and bookings logic
+The integration test uses the live demo catalog and a phone simulator. It checks the Cities sheet, two visible deals, map panning, dragging, full-screen results and camera position after collapse. The unit and widget tests run without a network. See [the screen checklist](docs/MVP_SCOPE.md) for manual verification.
 
-## Roadmap Ideas
+Run `supabase/tests/access_control.sql` through the Supabase SQL editor to repeat owner-isolation, duplicate-booking, forged-redemption, membership-write protection, loyalty single-use and cross-account checks. It runs within a rolled-back transaction.
 
-- Persist selected city, language, and profile data locally
-- Connect home sections to a live deals API
-- Add search and filtering flows
-- Implement real favorites, bookings, and discovery logic
-- Add widget and golden tests for key screens
+## Backend
 
-## License
+The five SQL migrations in `supabase/migrations/` have been applied to idealapp. **Do not reapply them to the same project.** They define catalog, profiles, favorites, bookings, memberships and loyalty with RLS and explicit grants. No client can mint memberships or staff loyalty codes.
 
-Private project.
+- `lib/core/backend.dart`: Supabase data/state layer with protection against stale session responses.
+- `lib/features/mvp/consumer_screen.dart`: pilot screens with feature files for browsing, venues, trips, accounts and authentication.
+- `supabase/functions/send-sms/`: signed Supabase Auth hook → Mobizon; prepared, not deployed.
+- `supabase/functions/delete-account/`: prepared, not deployed; disabled UI flag.
+
+## What needs the operator
+
+1. Approve/register an SMS sender, supply provider secrets in Supabase, deploy/activate the Send SMS hook and enable phone Auth. See [Kazakhstan SMS research](docs/SMS_KAZAKHSTAN.md).
+2. Add contracted restaurants and real deal conditions; disable the fictional demo catalog.
+3. Confirm the free pilot business rules and staff operation. Payments, NFC, merchant verification and full NeoTaste parity are outside the implemented pilot. See the exact [scope and remaining work](docs/MVP_SCOPE.md).
+4. Keep `ENABLE_ACCOUNT_DELETION` disabled until the endpoint has been approved, deployed and tested.
+
+The iOS target requires iOS 15 or later. Before distributing a build, configure the registered bundle identifier, signing team and app artwork in Xcode.
