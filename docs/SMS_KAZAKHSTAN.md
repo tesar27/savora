@@ -2,7 +2,7 @@
 
 Use Supabase Phone Auth for generating/verifying OTPs and session management. Use its signed Send SMS hook for a local provider. Do not implement a second OTP database.
 
-Recommendation: **Mobizon.kz, national verification/service route with a registered Savora sender**, subject to a written classification/coverage quote and carrier testing. Its published unit prices beat the directly comparable SMSC.kz local routes below. This is a pricing-led shortlist recommendation, not proof of superior delivery performance. No paid account has been opened and no SMS sent.
+Recommendation: **Mobizon.kz, national verification/service route with a registered idealapp sender**, subject to a written classification/coverage quote and carrier testing. Its published unit prices beat the directly comparable SMSC.kz local routes below. This is a pricing-led shortlist recommendation, not proof of superior delivery performance. No paid account has been opened and no SMS sent.
 
 | Starting published local rate, ₸ per segment | Mobizon.kz | SMSC.kz |
 |---|---:|---:|

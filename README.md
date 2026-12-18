@@ -1,4 +1,4 @@
-# Savora — Kazakhstan restaurant-deals pilot
+# idealapp — Kazakhstan restaurant-deals pilot
 
 Flutter consumer MVP connected to Supabase **idealapp** (`nbcbuvtrcylmaaqjhibv`). The floating navigation uses the original icons for Home, Friends, Discover, Bookings and Profile. Feed is excluded.
 

@@ -20,7 +20,7 @@ Deno.serve(async (req: Request) => {
     return Response.json({ error: { http_code: 400, message: 'Kazakhstan mobile numbers only' } }, { status: 400 });
   }
   try {
-    const body = new URLSearchParams({ apiKey, recipient: phone, from: sender, text: `Savora code: ${event.sms.otp}. Do not share it.`, output: 'json' });
+    const body = new URLSearchParams({ apiKey, recipient: phone, from: sender, text: `idealapp code: ${event.sms.otp}. Do not share it.`, output: 'json' });
     const response = await fetch('https://api.mobizon.kz/service/message/sendsmsmessage', {
       method: 'POST', body, signal: AbortSignal.timeout(8000),
     });

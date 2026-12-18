@@ -1,10 +1,10 @@
-# Savora | December 18, 2026
+# idealapp | December 18, 2026
 
 ## Research and scope
 
 [Apple’s release history](https://apps.apple.com/us/app/neotaste/id1484512399) gives general release notes without layout details. The five supplied Frankfurt screenshots and the gesture instructions guide Home, Cities, Discover and the floating navigation. The earlier Freiburg design has been superseded. Signed-in screens follow public descriptions. No installed NeoTaste build was inspected.
 
-[NeoTaste](https://neotaste.com/gb) describes discovery and deals. Its [consumer terms, sections 5 and 6](https://neotaste.com/gb/terms-and-conditions) describe reserving a deal separately from a table, showing staff before ordering, swiping before payment, and on-site loyalty. Savora uses its own data, brand and original navigation icons. Feed remains excluded.
+[NeoTaste](https://neotaste.com/gb) describes discovery and deals. Its [consumer terms, sections 5 and 6](https://neotaste.com/gb/terms-and-conditions) describe reserving a deal separately from a table, showing staff before ordering, swiping before payment, and on-site loyalty. idealapp uses its own data, brand and original navigation icons. Feed remains excluded.
 
 ## Implemented
 
@@ -24,7 +24,7 @@ Flutter keeps the map mounted to preserve its camera. The expanded sheet hides t
 
 ## Remaining differences
 
-The design uses Savora branding, the repository’s navigation icons, Poppins, Kazakhstan demo venues and OpenStreetMap. Map styling, imagery, counts and ratings differ from the references. Review [tile usage](https://operations.osmfoundation.org/policies/tiles/) before production. The Friends tab offers invitations and saved places. The gift banner shares an invitation. Live SMS requires credentials and activation. Subscription checkout, renewals, a friend network, gift purchases, referrals, push, NFC, geofenced check-in and a merchant dashboard remain outside the pilot. New screens use English. Camera, sharing, GPS and SMS delivery still need physical-device testing. Demo listings and estimated savings do not represent contracted offers. Account deletion remains disabled.
+The design uses idealapp branding, the repository’s navigation icons, Poppins, Kazakhstan demo venues and OpenStreetMap. Map styling, imagery, counts and ratings differ from the references. Review [tile usage](https://operations.osmfoundation.org/policies/tiles/) before production. The Friends tab offers invitations and saved places. The gift banner shares an invitation. Live SMS requires credentials and activation. Subscription checkout, renewals, a friend network, gift purchases, referrals, push, NFC, geofenced check-in and a merchant dashboard remain outside the pilot. New screens use English. Camera, sharing, GPS and SMS delivery still need physical-device testing. Demo listings and estimated savings do not represent contracted offers. Account deletion remains disabled.
 
 ## Operator workflow
 
