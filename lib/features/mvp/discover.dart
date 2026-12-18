@@ -186,7 +186,7 @@ class DiscoverState extends State<Discover> {
                             borderRadius: BorderRadius.circular(7),
                           ),
                           child: const Text(
-                            'S',
+                            'i',
                             style: TextStyle(
                               fontSize: 21,
                               fontWeight: FontWeight.w700,
@@ -303,7 +303,7 @@ class _DiscoveryMap extends StatelessWidget {
     children: [
       TileLayer(
         urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        userAgentPackageName: 'kz.savora.consumer',
+        userAgentPackageName: 'kz.idealapp.consumer',
       ),
       MarkerLayer(
         markers: [

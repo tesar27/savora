@@ -26,7 +26,7 @@ class AppLocalizations {
   static const Map<String, Map<String, String>> _localizedValues =
       <String, Map<String, String>>{
         'en': <String, String>{
-          'appTitle': 'Savora',
+          'appTitle': 'idealapp',
           'homeTab': 'Home',
           'favouriteTab': 'Favourite',
           'discoverTab': 'Discover',
@@ -37,7 +37,7 @@ class AppLocalizations {
           'top10Highlights': 'Top 10 Highlights',
           'trending': 'Trending',
           'topRated': 'Top Rated',
-          'newOnSavora': 'New on Savora',
+          'newOnIdealapp': 'New on idealapp',
           'myFavorites': 'My Favorites',
           'pizza': 'Pizza',
           'settings': 'Settings',
@@ -70,11 +70,11 @@ class AppLocalizations {
           'helpSupport': 'Help & Support',
           'sendGiftCard': 'Send Gift Card',
           'editProfileSubtitle': 'Edit profile',
-          'freeMonthBanner': '1 Month Savora free!',
+          'freeMonthBanner': '1 Month idealapp free!',
           'inviteFriendsBanner': 'Invite Friends',
         },
         'de': <String, String>{
-          'appTitle': 'Savora',
+          'appTitle': 'idealapp',
           'homeTab': 'Start',
           'favouriteTab': 'Favoriten',
           'discoverTab': 'Entdecken',
@@ -85,7 +85,7 @@ class AppLocalizations {
           'top10Highlights': 'Top 10 Highlights',
           'trending': 'Trending',
           'topRated': 'Top bewertet',
-          'newOnSavora': 'Neu bei Savora',
+          'newOnIdealapp': 'Neu bei idealapp',
           'myFavorites': 'Meine Favoriten',
           'pizza': 'Pizza',
           'settings': 'Einstellungen',
@@ -145,7 +145,7 @@ class AppLocalizations {
   String get top10Highlights => _text('top10Highlights');
   String get trending => _text('trending');
   String get topRated => _text('topRated');
-  String get newOnSavora => _text('newOnSavora');
+  String get newOnIdealapp => _text('newOnIdealapp');
   String get myFavorites => _text('myFavorites');
   String get pizza => _text('pizza');
   String get settings => _text('settings');

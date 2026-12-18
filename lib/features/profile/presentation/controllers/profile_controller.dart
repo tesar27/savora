@@ -22,7 +22,7 @@ class ProfileController extends ChangeNotifier {
 
   String get displayName {
     final String combined = '$_firstName $_lastName'.trim();
-    return combined.isEmpty ? 'Savora User' : combined;
+    return combined.isEmpty ? 'idealapp User' : combined;
   }
 
   String get initials {

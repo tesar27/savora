@@ -28,6 +28,10 @@ class Place {
     (v['longitude'] as num).toDouble(),
   );
   String get name => (data['name'] as String).replaceFirst('Demo • ', '');
+  String get description {
+    final text = data['description'] as String;
+    return data['is_demo'] == true ? text.replaceAll('Savora', 'idealapp') : text;
+  }
   String get food => data['cuisine'] ?? data['category'];
   double get rating => data['votes'] == 0 ? 0 : data['stars'] / data['votes'];
   List<RowData> get deals => (data['deals'] as List)

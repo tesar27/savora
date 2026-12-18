@@ -37,7 +37,7 @@ class _AccountState extends State<Account> {
                 Expanded(
                   child: Text(
                     b.name.isEmpty
-                        ? b.user?.email ?? b.user?.phone ?? 'Welcome to Savora'
+                        ? b.user?.email ?? b.user?.phone ?? 'Welcome to idealapp'
                         : b.name,
                     style: titleStyle,
                   ),

@@ -9,14 +9,14 @@ import '../features/profile/presentation/controllers/profile_controller.dart';
 import '../features/profile/presentation/controllers/profile_scope.dart';
 import 'navigation/main_scaffold.dart';
 
-class SavoraApp extends StatefulWidget {
-  const SavoraApp({super.key});
+class IdealappApp extends StatefulWidget {
+  const IdealappApp({super.key});
 
   @override
-  State<SavoraApp> createState() => _SavoraAppState();
+  State<IdealappApp> createState() => _IdealappAppState();
 }
 
-class _SavoraAppState extends State<SavoraApp> {
+class _IdealappAppState extends State<IdealappApp> {
   final AppSettingsController _settingsController = AppSettingsController();
   final ProfileController _profileController = ProfileController();
 
@@ -38,7 +38,7 @@ class _SavoraAppState extends State<SavoraApp> {
             controller: _profileController,
             child: MaterialApp(
               debugShowCheckedModeBanner: false,
-              title: 'Savora',
+              title: 'idealapp',
               themeMode: ThemeMode.light,
               theme: AppTheme.light(),
               locale: _settingsController.localeOverride,

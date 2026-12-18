@@ -19,5 +19,5 @@ Future<void> main() async {
     (_) => Backend.instance.load(),
   );
   Backend.instance.load();
-  runApp(const SavoraApp());
+  runApp(const IdealappApp());
 }

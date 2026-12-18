@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:savora/app/navigation/custom_bottom_nav_bar.dart';
-import 'package:savora/app/navigation/nav_tab.dart';
-import 'package:savora/features/mvp/consumer_screen.dart';
+import 'package:idealapp/app/navigation/custom_bottom_nav_bar.dart';
+import 'package:idealapp/app/navigation/nav_tab.dart';
+import 'package:idealapp/features/mvp/consumer_screen.dart';
 
 void main() {
   testWidgets(

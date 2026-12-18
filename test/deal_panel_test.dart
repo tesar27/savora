@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:savora/features/mvp/deal_panel.dart';
+import 'package:idealapp/features/mvp/deal_panel.dart';
 
 void main() {
   Future<void> mount(WidgetTester tester, {double height = 844}) async {

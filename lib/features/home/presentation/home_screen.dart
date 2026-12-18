@@ -123,7 +123,7 @@ class HomeScreen extends StatelessWidget {
       ],
     ),
     DealSectionModel(
-      title: 'New on Savora',
+      title: 'New on idealapp',
       items: <FoodVenueCardModel>[
         FoodVenueCardModel(
           imageUrl:
@@ -284,8 +284,8 @@ class _HomeViewState extends State<_HomeView> {
         return t.trending;
       case 'Top Rated':
         return t.topRated;
-      case 'New on Savora':
-        return t.newOnSavora;
+      case 'New on idealapp':
+        return t.newOnIdealapp;
       case 'My Favorites':
         return t.myFavorites;
       case 'Pizza':

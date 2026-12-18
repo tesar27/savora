@@ -56,7 +56,7 @@ class VenueScreen extends StatelessWidget {
                     await SharePlus.instance.share(
                       ShareParams(
                         text:
-                            '${v["is_demo"] ? "Demo · " : ""}${p.name} on Savora · ${p.food}\n$link',
+                            '${v["is_demo"] ? "Demo · " : ""}${p.name} on idealapp · ${p.food}\n$link',
                         sharePositionOrigin:
                             box.localToGlobal(Offset.zero) & box.size,
                       ),
@@ -141,7 +141,7 @@ class VenueScreen extends StatelessWidget {
                   ),
                 const SizedBox(height: 24),
                 const Text('About', style: titleStyle),
-                Text(v['description']),
+                Text(p.description),
                 const SizedBox(height: 24),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.loyalty_outlined),

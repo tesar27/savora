@@ -185,7 +185,7 @@ class _HomeState extends State<Home> {
                       if (showGift) const SizedBox(height: 24),
                       shelf('Nearby', places, nearby: true),
                       shelf('Top 10 Highlights', top, rank: true),
-                      shelf('New on Savora', latest),
+                      shelf('New on idealapp', latest),
                       for (final category in ['Pizza', 'Burgers', 'Dessert'])
                         if (places.any((p) => p.matches(category)))
                           shelf(
@@ -359,7 +359,7 @@ class _Promo extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                gift ? 'The perfect gift' : 'Discover Savora',
+                gift ? 'The perfect gift' : 'Discover idealapp',
                 style: TextStyle(
                   fontSize: gift ? 16 : 20,
                   fontWeight: FontWeight.w700,
@@ -373,7 +373,7 @@ class _Promo extends StatelessWidget {
                 child: Text(
                   gift
                       ? 'For every taste, occasion and appetite.'
-                      : 'Join Savora and start saving on every meal out.',
+                      : 'Join idealapp and start saving on every meal out.',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: gift ? 14 : 12,
@@ -449,7 +449,7 @@ class _Ribbon extends StatelessWidget {
                       color: const Color(0xfffaf5eb),
                       alignment: Alignment.center,
                       child: const Text(
-                        '✳ Savora  ✳ Savora',
+                        '✳ idealapp  ✳ idealapp',
                         softWrap: false,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
@@ -485,7 +485,7 @@ Future<void> invite(BuildContext context) => action(context, () async {
   await SharePlus.instance.share(
     ShareParams(
       text:
-          'Let’s try a restaurant in ${b.city} together. Pick a deal with me on Savora!',
+          'Let’s try a restaurant in ${b.city} together. Pick a deal with me on idealapp!',
       sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size,
     ),
   );
